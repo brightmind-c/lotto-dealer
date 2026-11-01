@@ -130,7 +130,7 @@
 
 <h1>
   <img src="L-D.ico" alt="icon" style="height: 32px; vertical-align: middle; margin-right: 8px;">
-  Lotto Dealer - v08.27
+  Lotto Dealer - v08.28
 </h1>
 
 <div class="form-row">
@@ -914,6 +914,7 @@ function drawOrderList(doc, list, drawDate, startPage) {
         drawTitle(page);
       }
       drawHeader(columns[colIndex].x, columns[colIndex].y);
+      rowInCol = 1;
     }
 
     const x = columns[colIndex].x;
@@ -944,10 +945,7 @@ document.getElementById("drawYear"     ).addEventListener("keydown", function (e
 // กด Enter ที่ช่อง 'ชื่อ' -> ตั้งค่า 'โพยที่' เป็น 1 แล้วย้ายไป
 document.getElementById("buyerName").addEventListener("keydown", function (e) {
   if (e.key === "Enter") {
-    e.preventDefault();
-    const orderInput = document.getElementById("orderNumber");
-    orderInput.value = 1;
-    orderInput.focus();
+    e.preventDefault(); const orderInput = document.getElementById("orderNumber"); orderInput.value = 1; orderInput.focus();
   }
 });
 
@@ -1004,12 +1002,17 @@ document.querySelectorAll('.form-group').forEach(group => {
   });
 })();
 
-// กดปุ่ม + หรือ - ที่ช่อง orderNumber เพื่อเพิ่ม/ลด ค่า
-document.getElementById('orderNumber').addEventListener('keydown', function(e) {
-  if (e.key === '+' || e.key === 'Add' || (e.shiftKey && e.key === '=')) {
-    e.preventDefault(); adjustOrderNumber( 1); this.select();
-  } else if (e.key === '-' || e.key === 'Subtract') {
-    e.preventDefault(); adjustOrderNumber(-1); this.select();
+// กดปุ่ม + หรือ - เพื่อเพิ่ม/ลด ค่า
+document.addEventListener('keydown', function(e) {
+  const activeId = document.activeElement ? document.activeElement.id : '';
+  const targetIds = ['orderNumber', 'bet3Number', 'bet2Number'];
+
+  if (targetIds.includes(activeId)) {
+    if (e.key === '+' || e.key === 'Add' || (e.shiftKey && e.key === '=')) {
+      e.preventDefault(); adjustOrderNumber(1);  // เพิ่มค่า orderNumber โดยที่เคอร์เซอร์ไม่ย้าย
+    } else if (e.key === '-' || e.key === 'Subtract') {
+      e.preventDefault(); adjustOrderNumber(-1); // ลดค่า orderNumber โดยที่เคอร์เซอร์ไม่ย้าย
+    }
   }
 });
 
