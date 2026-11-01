@@ -15,15 +15,9 @@
       max-width: 850px;
       margin: auto;
     }
-    input, button, textarea, select{
-      font-family: 'Anuphan', sans-serif;
-    }
-    h1, h2 {
-      margin-top: 30px;
-    }
-    h1, h2, strong {
-      letter-spacing: 1px
-    }
+    input, button, textarea, select{font-family: 'Anuphan', sans-serif;}
+    h1, h2 {margin-top: 30px;}
+    h1, h2, strong {letter-spacing: 1px}
     label, input, select {font-size: 16px;}
     input[type="text"], input[type="number"] {
       height: 40px;
@@ -129,16 +123,15 @@
 <body>
 
 <h1>
-  <img src="L-D.ico" alt="icon" style="height: 32px; vertical-align: middle; margin-right: 8px;">
-  Lotto Dealer - v08.28
+  <img src="L-D.ico" alt="icon" style="height: 32px; vertical-align: middle; margin-right: 8px;">  
+  Lotto Dealer - v08.29
 </h1>
 
 <div class="form-row">
   <div class="form-section-1">
     <div class="form-group">
       <strong>เลขอั้น 3 ตัว</strong>
-      <input type="text" id="blocked3Input" maxlength="3" placeholder="เลข">
-      <button onclick="addBlocked3()">เพิ่ม</button>
+      <input type="text" id="blocked3Input" maxlength="3" placeholder="เลข"> <button onclick="addBlocked3()">เพิ่ม</button>
     </div>
   </div>
   <div class="form-section-2">
@@ -147,8 +140,7 @@
       <label><input type="checkbox" id="blocked2Top"> บน</label>
       <label><input type="checkbox" id="blocked2Bottom"> ล่าง</label>
       <label><input type="checkbox" id="blocked2Reverse"> กลับ</label>
-      <input type="text" id="blocked2Input" maxlength="2" placeholder="เลข">
-      <button onclick="addBlocked2()">เพิ่ม</button>
+      <input type="text" id="blocked2Input" maxlength="2" placeholder="เลข"> <button onclick="addBlocked2()">เพิ่ม</button>
     </div>
   </div>
 </div>
@@ -157,8 +149,7 @@
   <div class="form-section-1">
     <div class="form-group">
       <strong>ซื้อเอง 3 ตัว</strong>
-      <input type="text" id="self3Input" maxlength="3" placeholder="เลข">
-      <button onclick="addSelf3()">เพิ่ม</button>
+      <input type="text" id="self3Input" maxlength="3" placeholder="เลข"> <button onclick="addSelf3()">เพิ่ม</button>
     </div>
   </div>
   <div class="form-section-2">
@@ -167,8 +158,7 @@
       <label><input type="checkbox" id="self2Top"> บน</label>
       <label><input type="checkbox" id="self2Bottom"> ล่าง</label>
       <label><input type="checkbox" id="self2Reverse"> กลับ</label>
-      <input type="text" id="self2Input" maxlength="2" placeholder="เลข">
-      <button onclick="addSelf2()">เพิ่ม</button>
+      <input type="text" id="self2Input" maxlength="2" placeholder="เลข"> <button onclick="addSelf2()">เพิ่ม</button>
     </div>
   </div>
 </div>
@@ -181,7 +171,7 @@
     <label>โพยที่:</label>
     <input type="number" id="orderNumber" min="1" value="1" style="width: 60px; text-align: center;">
     <button onclick="adjustOrderNumber(1)">+</button>
-    <button onclick="adjustOrderNumber(-1)">−</button>
+    <button onclick="adjustOrderNumber(-1)">-</button>
   </div>
 </div>
 
@@ -192,10 +182,8 @@
     <label><input type="checkbox" id="bet3Tode"> โต๊ด</label>
     <label><input type="checkbox" id="bet3Bottom"> ล่าง</label>
     <label><input type="checkbox" id="bet3Reverse"> กลับ</label>
-    <input type="number" id="bet3Amount" min="0" placeholder="เงิน">
-    <label>บาท</label>
-    <input type="text" id="bet3Number" maxlength="3" placeholder="เลข">
-    <button onclick="addBet3()">เพิ่ม</button>
+    <input type="number" id="bet3Amount" min="0" placeholder="เงิน"> <label>บาท</label>
+    <input type="text" id="bet3Number" maxlength="3" placeholder="เลข"> <button onclick="addBet3()">เพิ่ม</button>
   </div>
 </div>
 <div class="form-section-0">
@@ -203,11 +191,9 @@
     <strong>แทง 2 ตัว</strong>
     <label><input type="checkbox" id="bet2Top"> บน</label>
     <label><input type="checkbox" id="bet2Bottom"> ล่าง</label>
-    <label><input type="checkbox" id="bet2Reverse"> กลับ          </label>
-    <input type="number" id="bet2Amount" min="0" placeholder="เงิน">
-    <label>บาท</label>
-    <input type="text" id="bet2Number" maxlength="2" placeholder="เลข">
-    <button onclick="addBet2()">เพิ่ม</button>
+    <label><input type="checkbox" id="bet2Reverse"> กลับ</label>
+    <input type="number" id="bet2Amount" min="0" placeholder="เงิน"> <label>บาท</label>
+    <input type="text" id="bet2Number" maxlength="2" placeholder="เลข"> <button onclick="addBet2()">เพิ่ม</button>
   </div>
 </div>
 
@@ -278,7 +264,7 @@
 
 <script>
 
-/* function ทั้งหมด
+/* All Functions
 function addBlocked3() {}
 function addSelf3() {}
 function add2DigitItem(prefix, tableId) {}
@@ -364,8 +350,8 @@ function addBet3() {
 
   const row = table.insertRow();
   row.insertCell(0).innerText = number;
-  row.insertCell(1).innerText = top ? amount + " ฿" : "";
-  row.insertCell(2).innerText = tode ? amount + " ฿" : "";
+  row.insertCell(1).innerText = top    ? amount + " ฿" : "";
+  row.insertCell(2).innerText = tode   ? amount + " ฿" : "";
   row.insertCell(3).innerText = bottom ? amount + " ฿" : "";
   const name = document.getElementById('buyerName').value.trim();
   row.insertCell(4).innerText = name;
@@ -396,7 +382,7 @@ function addBet3() {
     perms.forEach(num => {
       const r = table.insertRow();
       r.insertCell(0).innerText = num;
-      r.insertCell(1).innerText = top ? amount + " ฿" : "";
+      r.insertCell(1).innerText = top    ? amount + " ฿" : "";
       r.insertCell(2).innerText = "";
       r.insertCell(3).innerText = bottom ? amount + " ฿" : "";
       r.insertCell(4).innerText = name;
@@ -431,7 +417,7 @@ function addBet2() {
   nums.forEach(num => {
     const row = table.insertRow();
     row.insertCell(0).innerText = num;
-    row.insertCell(1).innerText = top ? amount + " ฿" : "";
+    row.insertCell(1).innerText = top    ? amount + " ฿" : "";
     row.insertCell(2).innerText = bottom ? amount + " ฿" : "";
     const name = document.getElementById('buyerName').value.trim();
     row.insertCell(3).innerText = name;
@@ -448,9 +434,9 @@ async function generatePDF() {
   doc.setFont("Helvetica");
   doc.setFontSize(14);
 
-  const day    =  document.getElementById('drawDay').value.padStart(2, '0');
-  const month  =  document.getElementById('drawMonth').value.padStart(2, '0');
-  const year='25'+document.getElementById('drawYear').value.padStart(2, '0');
+  const day     = document.getElementById('drawDay'  ).value.padStart(2, '0');
+  const month   = document.getElementById('drawMonth').value.padStart(2, '0');
+  const year='25'+document.getElementById('drawYear' ).value.padStart(2, '0');
   const drawDate = `${day}/${month}/${year}`;
 
   const topMap = {}, bottomMap = {};
@@ -465,7 +451,7 @@ async function generatePDF() {
   });
 
   const blocked2List = getBlocked2();
-  const self2List = getSelf2();
+  const self2List    = getSelf2();
 
   const highlightTop     = blocked2List.filter(x => x.isTop   ).map(x => x.num);
   const highlightBottom  = blocked2List.filter(x => x.isBottom).map(x => x.num);
@@ -487,9 +473,7 @@ async function generatePDF() {
     for (let i = 0; i < str.length; i++) {
       const first = str[i];
       const rest = str.slice(0, i) + str.slice(i + 1);
-      for (const perm of getPermutations(rest)) {
-        results.add(first + perm);
-      }
+      for (const perm of getPermutations(rest)) results.add(first + perm);
     }
     return [...results];
   };
@@ -744,12 +728,12 @@ function draw3List(doc, list, startY, drawDate) {
   let currentY = startY;
 
   // --- ส่วนที่เพิ่ม: คำนวณค่า N และ Total ---
-  let nTop = 0, nTode = 0, nBottom = 0;
+  let     nTop = 0,     nTode = 0,     nBottom = 0;
   let totalTop = 0, totalTode = 0, totalBottom = 0;
 
   list.forEach(row => {
-    if (row.top > 0) { nTop++; totalTop += row.top; }
-    if (row.tode > 0) { nTode++; totalTode += row.tode; }
+    if (row.top    > 0) { nTop++;    totalTop    += row.top;    }
+    if (row.tode   > 0) { nTode++;   totalTode   += row.tode;   }
     if (row.bottom > 0) { nBottom++; totalBottom += row.bottom; }
   });
 
@@ -780,8 +764,8 @@ function draw3List(doc, list, startY, drawDate) {
       ? [row.num, row.topVal, row.todeVal, row.bottomVal] // ถ้าเป็นแถวสรุป ใช้ค่าที่คำนวณไว้
       : [
           row.num,
-          row.top > 0 ? `${row.top} B` : '',
-          row.tode > 0 ? `${row.tode} B` : '',
+          row.top    > 0 ? `${row.top} B`    : '',
+          row.tode   > 0 ? `${row.tode} B`   : '',
           row.bottom > 0 ? `${row.bottom} B` : '',
         ];
 
@@ -945,15 +929,16 @@ document.getElementById("drawYear"     ).addEventListener("keydown", function (e
 // กด Enter ที่ช่อง 'ชื่อ' -> ตั้งค่า 'โพยที่' เป็น 1 แล้วย้ายไป
 document.getElementById("buyerName").addEventListener("keydown", function (e) {
   if (e.key === "Enter") {
-    e.preventDefault(); const orderInput = document.getElementById("orderNumber"); orderInput.value = 1; orderInput.focus();
-  }
+    e.preventDefault(); const orderInput = document.getElementById("orderNumber"); orderInput.value = 1; orderInput.focus();}
 });
 
 document.getElementById("bet3Amount").addEventListener("keydown", function (e) {
-  if (e.key === "Enter") { e.preventDefault(); const orderInput = document.getElementById("bet3Number"); orderInput.focus();}
+  if (e.key === "Enter") {
+    e.preventDefault(); const orderInput = document.getElementById("bet3Number"); orderInput.focus();}
 });
 document.getElementById("bet2Amount").addEventListener("keydown", function (e) {
-  if (e.key === "Enter") { e.preventDefault(); const orderInput = document.getElementById("bet2Number"); orderInput.focus();}
+  if (e.key === "Enter") {
+    e.preventDefault(); const orderInput = document.getElementById("bet2Number"); orderInput.focus();}
 });
 
 // คลุมดำอัตโนมัติทั้งตอน คลิกเมาส์ และตอน โฟกัส ย้ายช่อง
@@ -1008,11 +993,8 @@ document.addEventListener('keydown', function(e) {
   const targetIds = ['orderNumber', 'bet3Number', 'bet2Number'];
 
   if (targetIds.includes(activeId)) {
-    if (e.key === '+' || e.key === 'Add' || (e.shiftKey && e.key === '=')) {
-      e.preventDefault(); adjustOrderNumber(1);  // เพิ่มค่า orderNumber โดยที่เคอร์เซอร์ไม่ย้าย
-    } else if (e.key === '-' || e.key === 'Subtract') {
-      e.preventDefault(); adjustOrderNumber(-1); // ลดค่า orderNumber โดยที่เคอร์เซอร์ไม่ย้าย
-    }
+    if (e.key === '+' || e.key === 'Add'     ) e.preventDefault(); adjustOrderNumber( 1);
+    if (e.key === '-' || e.key === 'Subtract') e.preventDefault(); adjustOrderNumber(-1);
   }
 });
 
@@ -1020,10 +1002,7 @@ document.addEventListener('keydown', function(e) {
 document.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
   checkbox.addEventListener('keydown', function(e) {
     if (e.key === 'Shift') {
-      e.preventDefault();
-      this.checked = !this.checked;
-      this.dispatchEvent(new Event('change'));
-    }
+      e.preventDefault(); this.checked = !this.checked; this.dispatchEvent(new Event('change'));}
   });
 });
 
