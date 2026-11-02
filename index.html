@@ -993,8 +993,8 @@ document.addEventListener('keydown', function(e) {
   const targetIds = ['orderNumber', 'bet3Number', 'bet2Number'];
 
   if (targetIds.includes(activeId)) {
-    if (e.key === '+' || e.key === 'Add'     ) e.preventDefault(); adjustOrderNumber( 1);
-    if (e.key === '-' || e.key === 'Subtract') e.preventDefault(); adjustOrderNumber(-1);
+    if (e.key === '+' || e.key === 'Add'     ) {e.preventDefault(); adjustOrderNumber( 1);}
+    if (e.key === '-' || e.key === 'Subtract') {e.preventDefault(); adjustOrderNumber(-1);}
   }
 });
 
