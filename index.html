@@ -664,7 +664,7 @@ function draw2Grid(doc, dataMap, startY, highlightTopList = [], highlightBottomL
       const y = startY + (r + 1) * cellH;
 
       if (highlightTopList.includes(num)) {
-        doc.setFillColor(255, 85, 85);
+        doc.setFillColor(255,127,127);
         doc.rect(x, y + 0        , cellW, cellH / 2, 'F');
       }
 
@@ -774,7 +774,7 @@ function draw3List(doc, list, startY, drawDate) {
       if (row.isSummary) doc.setFillColor(240, 240, 240); // สีเทาอ่อนสำหรับแถวสรุป
       else if (i === 0) {
         if (row.isBlocked && row.isSelf) doc.setFillColor(255, 182, 85);
-        else if (row.isBlocked) doc.setFillColor(255, 85, 85);
+        else if (row.isBlocked) doc.setFillColor(255,127,127);
         else if (row.isSelf) doc.setFillColor(255, 255, 85);
         else doc.setFillColor(255, 255, 255);
       } else doc.setFillColor(255, 255, 255);
