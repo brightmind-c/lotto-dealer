@@ -124,7 +124,7 @@
 
 <h1>
   <img src="L-D.ico" alt="icon" style="height: 32px; vertical-align: middle; margin-right: 8px;">  
-  Lotto Dealer - v08.30
+  Lotto Dealer - v08.31
 </h1>
 
 <div class="form-row">
@@ -664,12 +664,12 @@ function draw2Grid(doc, dataMap, startY, highlightTopList = [], highlightBottomL
       const y = startY + (r + 1) * cellH;
 
       if (highlightTopList.includes(num)) {
-        doc.setFillColor(255, 200, 200);
-        doc.rect(x, y, cellW, cellH / 2, 'F');
+        doc.setFillColor(255, 85, 85);
+        doc.rect(x, y + 0        , cellW, cellH / 2, 'F');
       }
 
       if (highlightBottomList.includes(num)) {
-        doc.setFillColor(255, 255, 153);
+        doc.setFillColor(255, 255, 85);
         doc.rect(x, y + cellH / 2, cellW, cellH / 2, 'F');
       }
 
@@ -773,9 +773,9 @@ function draw3List(doc, list, startY, drawDate) {
       // จัดสีพื้นหลัง
       if (row.isSummary) doc.setFillColor(240, 240, 240); // สีเทาอ่อนสำหรับแถวสรุป
       else if (i === 0) {
-        if (row.isBlocked && row.isSelf) doc.setFillColor(250, 163, 57);
-        else if (row.isBlocked) doc.setFillColor(255, 192, 192);
-        else if (row.isSelf) doc.setFillColor(255, 246, 176);
+        if (row.isBlocked && row.isSelf) doc.setFillColor(255, 182, 85);
+        else if (row.isBlocked) doc.setFillColor(255, 85, 85);
+        else if (row.isSelf) doc.setFillColor(255, 255, 85);
         else doc.setFillColor(255, 255, 255);
       } else doc.setFillColor(255, 255, 255);
 
