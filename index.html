@@ -124,7 +124,7 @@
 
 <h1>
   <img src="L-D.ico" alt="icon" style="height: 32px; vertical-align: middle; margin-right: 8px;">  
-  Lotto Dealer - v08.29
+  Lotto Dealer - v08.30
 </h1>
 
 <div class="form-row">
@@ -773,7 +773,7 @@ function draw3List(doc, list, startY, drawDate) {
       // จัดสีพื้นหลัง
       if (row.isSummary) doc.setFillColor(240, 240, 240); // สีเทาอ่อนสำหรับแถวสรุป
       else if (i === 0) {
-        if (row.isBlocked && row.isSelf) doc.setFillColor(245, 222, 179);
+        if (row.isBlocked && row.isSelf) doc.setFillColor(250, 163, 57);
         else if (row.isBlocked) doc.setFillColor(255, 192, 192);
         else if (row.isSelf) doc.setFillColor(255, 246, 176);
         else doc.setFillColor(255, 255, 255);
